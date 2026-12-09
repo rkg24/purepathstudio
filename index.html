@@ -1,415 +1,2498 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure Path Studio | Vector Illustrations & Digital Art</title>
+  
+      <!-- Neon SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="images/logo.png"
+  />
 
 
+  <!-- Google Fonts: Plus Jakarta Sans & Instrument Serif for high-craft editorial + modern studio aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pure Path Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,600;1,400&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/hover.css" rel="stylesheet" />
-    <link href="css/bento.css" rel="stylesheet" />
-    <link href="css/modal.css" rel="stylesheet" />
-	<link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.png" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.png">
-    <link rel="apple-touch-icon" href="images/logo.png">
-    <link rel="manifest" href="/site.webmanifest">
+  <!-- Tailwind Configuration for Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#09090B',
+              surface: '#121216',
+              elevated: '#18181F',
+              border: 'rgba(255, 255, 255, 0.08)',
+              borderHover: 'rgba(255, 255, 255, 0.18)',
+              accent: '#FF6B4A',
+              accentSecondary: '#38BDF8',
+              accentTertiary: '#A855F7',
+              textPrimary: '#FAFAFA',
+              textSecondary: '#A1A1AA',
+              textMuted: '#71717A',
+            }
+          },
+          boxShadow: {
+            'glow': '0 0 60px -15px rgba(255, 107, 74, 0.25)',
+            'card': '0 20px 40px -15px rgba(0, 0, 0, 0.6)',
+          },
+          animation: {
+            'float': 'float 8s ease-in-out infinite',
+            'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
 
+  <style>
+    /* Subtle architectural grid and ambient vector glow */
+    body {
+      background-color: #09090B;
+      color: #FAFAFA;
+      overflow-x: hidden;
+    }
 
+    .studio-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+
+    /* Smooth image zoom & vector bezier overlay transitions */
+    .artwork-card .artwork-visual {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .artwork-card:hover .artwork-visual {
+      transform: scale(1.04);
+    }
+
+    /* Bezier handle micro-interaction */
+    .bezier-line {
+      stroke-dasharray: 4 4;
+      animation: dashFlow 20s linear infinite;
+    }
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -200;
+      }
+    }
+  </style>
 </head>
+<body class="font-sans antialiased selection:bg-studio-accent/30 selection:text-white studio-grid">
 
-
-<body>
-
-  <nav class="navbar navbar-expand-sm fixed-top artistic-nav">
-  <div class="container">
-    <a class="navbar-brand d-flex align-items-center gap-2" href="#Home">
-      <div class="logo-wrapper">
-        <img src="images/logo.png" alt="Logo" width="35" height="35" class="rounded-circle shadow-sm" />
-      </div>
-      <span class="brand-text">Pure Path<span class="accent-text"> Studio</span></span>
-    </a>
-
-    <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="mainNavbar">
-      <ul class="navbar-nav ms-auto align-items-center">
-        <li class="nav-item">
-          <a class="nav-link artistic-link" href="#Home">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link artistic-link" href="#Guide">Gallery</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link artistic-link" href="#Contact">Contact</a>
-        </li>
-      </ul>
-    </div>
+  <!-- Ambient Top Gradient Glow -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl">
+    <div class="relative left-[calc(50%-18rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#FF6B4A] via-[#A855F7] to-[#38BDF8] opacity-[0.14] sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"></div>
   </div>
-</nav>
 
-
-    <!-- Home -->
-
-  <section id="Home" class="text-white py-5 mt-5 text-center">
-    <div class="container">
-        <div class="text-center">
-            <div class="row g-0 align-items-center justify-content-center">
-                <!--<video autoplay muted loop playsinline 
-                       style="width: 1000px; max-width: 90%; height: auto; object-fit: cover; display: block; border-radius: 10px;" 
-                       class="pulse-glow">
-                    <source src="videos/aiart.mp4" type="video/mp4">
-                </video>-->
-				
-				<img src="images/banner.png" class="pulse-glow">
-            </div>
-
-            <h1 class="display-4 fw-bold mt-5">Welcome to <br>Pure Path Studio</h1>
-            
-            <p class="lead mt-3 mx-auto" style="max-width: 800px;">
-                A premier digital destination for high-quality vector illustations that blend precision with artistic flair.
-            </p>
-
-            <div class="mt-4">
-                <a href="https://www.facebook.com/purepathstudio" class="btn btn-lg btn-artistic">
-                   EXPLORE THE ARCHIVE
-                </a>
-            </div>
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-studio-border bg-studio-bg/80 backdrop-blur-xl transition-all">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <!-- Brand Identity -->
+      <a href="#top" class="group flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-studio-accent/50">
+        <div class="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-studio-elevated to-studio-surface shadow-inner transition-transform duration-300 group-hover:scale-105">
+          <!-- Bespoke Vector Pen / Bezier Node SVG Mark -->
+          <svg class="h-5 w-5 text-studio-accent transition-transform duration-300 group-hover:rotate-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            <path d="M2 2l7.586 7.586"></path>
+            <circle cx="11" cy="11" r="2"></circle>
+          </svg>
+          <!-- Anchor Node Dots -->
+          <span class="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border border-studio-bg bg-studio-accentSecondary"></span>
         </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-bold tracking-wider text-white sm:text-base">PURE PATH STUDIO</span>
+          <span class="text-[11px] font-medium tracking-widest text-studio-textMuted uppercase">RKG Web Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden items-center gap-1 md:flex">
+        <a href="#top" class="rounded-lg px-4 py-2 text-sm font-medium text-studio-textSecondary transition-colors hover:bg-white/5 hover:text-white">
+          Home
+        </a>
+        <a href="#gallery" class="rounded-lg px-4 py-2 text-sm font-medium text-studio-textSecondary transition-colors hover:bg-white/5 hover:text-white">
+          Gallery
+        </a>
+        <a href="#contact" class="rounded-lg px-4 py-2 text-sm font-medium text-studio-textSecondary transition-colors hover:bg-white/5 hover:text-white">
+          Contact
+        </a>
+        <a href="https://rkg24.github.io/rkgwebstudio/" target="_blank" rel="noopener noreferrer" class="ml-2 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-all hover:border-white/25 hover:bg-white/10">
+          <span>RKG Web Studio</span>
+          <svg class="h-3.5 w-3.5 text-studio-textSecondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7"></path>
+            <path d="M7 7h10v10"></path>
+          </svg>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="inline-flex items-center justify-center rounded-xl border border-studio-border bg-studio-surface p-2.5 text-studio-textSecondary transition-colors hover:border-studio-borderHover hover:text-white md:hidden">
+        <svg id="menuIconOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <svg id="menuIconClose" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
     </div>
-</section>
 
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-studio-border bg-studio-surface/95 px-4 pb-5 pt-3 backdrop-blur-xl md:hidden">
+      <div class="flex flex-col space-y-1.5">
+        <a href="#top" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-medium text-studio-textSecondary transition-colors hover:bg-white/5 hover:text-white">Home</a>
+        <a href="#gallery" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-medium text-studio-textSecondary transition-colors hover:bg-white/5 hover:text-white">Gallery</a>
+        <a href="#contact" class="mobile-nav-link rounded-xl px-4 py-3 text-sm font-medium text-studio-textSecondary transition-colors hover:bg-white/5 hover:text-white">Contact</a>
+        <a href="https://rkg24.github.io/rkgwebstudio/" target="_blank" rel="noopener noreferrer" class="mt-2 flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white">
+          <span>RKG Web Studio</span>
+          <svg class="h-4 w-4 text-studio-textSecondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17L17 7M7 7h10v10"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
 
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-studio-border pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-28 lg:pb-32">
+      <!-- Decorative Vector Bezier Path Canvas Backdrop -->
+      <svg aria-hidden="true" class="pointer-events-none absolute right-0 top-8 hidden h-[420px] w-[560px] opacity-25 lg:block" viewBox="0 0 600 450" fill="none">
+        <path d="M60 360 C 160 80, 380 80, 520 260" stroke="url(#heroGrad)" stroke-width="1.5" />
+        <line x1="60" y1="360" x2="160" y2="80" stroke="#71717A" stroke-width="1" class="bezier-line" />
+        <line x1="520" y1="260" x2="380" y2="80" stroke="#71717A" stroke-width="1" class="bezier-line" />
+        <rect x="55" y="355" width="10" height="10" rx="2" fill="#09090B" stroke="#FF6B4A" stroke-width="2" />
+        <rect x="515" y="255" width="10" height="10" rx="2" fill="#09090B" stroke="#38BDF8" stroke-width="2" />
+        <circle cx="160" cy="80" r="4.5" fill="#FF6B4A" />
+        <circle cx="380" cy="80" r="4.5" fill="#38BDF8" />
+        <defs>
+          <linearGradient id="heroGrad" x1="60" y1="360" x2="520" y2="260" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FF6B4A" />
+            <stop offset="0.5" stop-color="#A855F7" />
+            <stop offset="1" stop-color="#38BDF8" />
+          </linearGradient>
+        </defs>
+      </svg>
 
-    <!-- AI Prompt Gallery -->
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <!-- Subtle Studio Pill -->
+          <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-studio-textSecondary backdrop-blur-md">
+            <span class="h-2 w-2 rounded-full bg-studio-accent"></span>
+            <span>Vector Illustrations &bull; RKG Web Studio</span>
+          </div>
 
-    <section id="Guide" class="text-white py-5 text-center">
-    <div class="container">
-        <h2 class="display-4 fw-bold mb-5">VECTOR ART GALLERY</h2>
+          <!-- Primary Heading -->
+          <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+            PURE PATH
+            <span class="block font-serif text-5xl font-normal italic text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B4A] via-[#F472B6] to-[#38BDF8] sm:text-7xl lg:text-8xl">
+              Studio
+            </span>
+          </h1>
 
+          <!-- Original Copy Preserved Verbatim -->
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-studio-textSecondary sm:text-lg sm:leading-8">
+            At Pure Path Studio, we believe that digital art should be as expressive as it is exact. Our gallery showcases a curated collection of vector illustrations that push the boundaries of the medium, blending vibrant color palettes with elegant, flowing lines.
+          </p>
 
-                <!--<p class="lead mt-3">Where imagination meets instruction. This gallery is a curated collection of precision-engineered prompts designed to push the boundaries of AI creativity.</p>-->
-
-                
-
-    <div class="row">
-
-    <!------------------------------------>
-
- 
-<div class="bento-grid">
-  <div class="card card-large pulse-glow">
-    <img src="images/1.jpg" alt="Featured Project">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/2.jpg" alt="Gallery 1">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/3.jpg" alt="Gallery 2">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/4.jpg" alt="Wide View">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/5.jpg" alt="Vertical Shot">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/6.jpg" alt="Gallery 3">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/7.jpg" alt="Gallery 3">
-  </div>
-   <div class="card card-tall pulse-glow">
-    <img src="images/8.jpg" alt="Gallery 3">
-  </div>
-
-  <div class="card card-tall pulse-glow">
-    <img src="images/9.jpg" alt="Featured Project">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/10.jpg" alt="Gallery 1">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/11.jpg" alt="Gallery 2">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/12.jpg" alt="Wide View">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/13.jpg" alt="Vertical Shot">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/14.jpg" alt="Gallery 3">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/15.jpg" alt="Gallery 3">
-  </div>
-
-  <div class="card card-large pulse-glow">
-    <img src="images/16.jpg" alt="Featured Project">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/17.jpg" alt="Gallery 1">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/18.jpg" alt="Gallery 2">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/19.jpg" alt="Wide View">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/20.jpg" alt="Vertical Shot">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/21.jpg" alt="Gallery 3">
-  </div>
- <div class="card card-tall pulse-glow">
-    <img src="images/22.jpg" alt="Gallery 3">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/23.jpg" alt="Gallery 3">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/24.jpg" alt="Gallery 3">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/25.jpg" alt="Gallery 3">
-  </div>
-  <div class="card pulse-glow">
-    <img src="images/26.jpg" alt="Gallery 3">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/27.jpg" alt="Gallery 3">
-  </div>
-   <div class="card pulse-glow">
-    <img src="images/28.jpg" alt="Gallery 3">
-  </div>
-   <div class="card card-tall pulse-glow">
-    <img src="images/29.png" alt="Gallery 3">
-  </div>
-    <div class="card card-tall pulse-glow">
-    <img src="images/30.png" alt="Gallery 3">
-  </div>
-    <div class="card card-large pulse-glow">
-    <img src="images/31.png" alt="Gallery 3">
-  </div>
-    <div class="card card-tall pulse-glow">
-    <img src="images/32.png" alt="Gallery 3">
-  </div>
-  <div class="card card-large pulse-glow">
-    <img src="images/33.png" alt="Gallery 3">
-  </div>
-  <div class="card card-tall pulse-glow">
-    <img src="images/34.png" alt="Gallery 3">
-  </div>
-   <div class="card card-large pulse-glow">
-    <img src="images/35.png" alt="Gallery 3">
-  </div>
-   <div class="card card-tall pulse-glow">
-    <img src="images/36.png" alt="Gallery 3">
-  </div>
-   <div class="card card-tall pulse-glow">
-    <img src="images/37.png" alt="Gallery 3">
-  </div>
- 
-
- 
-
-</div>
-
-<!------------------------------------>
-
-  <!--Modal Code-->
-   <div id="imageModal" class="modal">
-  <span class="close">&times;</span>
-  <button class="prev">&#10094;</button>
-  <img class="modal-content" id="fullImage">
-  <button class="next">&#10095;</button>
-</div>
-
-     
-
-   
-
+          <!-- Primary CTA Controls -->
+          <div class="mt-10 flex flex-wrap items-center gap-4">
+            <a href="#gallery" class="group inline-flex items-center gap-3 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-studio-bg shadow-lg shadow-white/10 transition-all hover:bg-studio-accent hover:text-white hover:shadow-glow">
+              <span>EXPLORE</span>
+              <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+            </a>
+            <a href="https://rkg24.github.io/rkgwebstudio/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-studio-border bg-studio-surface/80 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-studio-borderHover hover:bg-studio-elevated">
+              <span>RKG Web Studio</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Contact Us -->
+    <!-- Curated Vector Gallery Section -->
+    <section id="gallery" class="py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header & Interactive Filter Controls -->
+        <div class="mb-12 flex flex-col justify-between gap-6 border-b border-studio-border pb-8 md:flex-row md:items-end">
+          <div>
+            <p class="text-xs font-semibold tracking-widest text-studio-accent uppercase">Curated Collection</p>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-4xl">Vector Illustrations</h2>
+          </div>
 
+          <!-- Palette / Style Filter Pills -->
+          <div role="tablist" aria-label="Gallery Filter" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn active rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-all">
+              All
+            </button>
+            <button type="button" data-filter="cartoons" class="filter-btn rounded-xl border border-studio-border bg-studio-surface px-4 py-2 text-xs font-medium text-studio-textSecondary transition-all hover:border-studio-borderHover hover:text-white">
+              Cartoons
+            </button>
+            <button type="button" data-filter="personalities" class="filter-btn rounded-xl border border-studio-border bg-studio-surface px-4 py-2 text-xs font-medium text-studio-textSecondary transition-all hover:border-studio-borderHover hover:text-white">
+              Personalities
+            </button>
+            <button type="button" data-filter="music" class="filter-btn rounded-xl border border-studio-border bg-studio-surface px-4 py-2 text-xs font-medium text-studio-textSecondary transition-all hover:border-studio-borderHover hover:text-white">
+              Music
+            </button>
+			<button type="button" data-filter="movies" class="filter-btn rounded-xl border border-studio-border bg-studio-surface px-4 py-2 text-xs font-medium text-studio-textSecondary transition-all hover:border-studio-borderHover hover:text-white">
+              Movies
+            </button>
+			<button type="button" data-filter="sports" class="filter-btn rounded-xl border border-studio-border bg-studio-surface px-4 py-2 text-xs font-medium text-studio-textSecondary transition-all hover:border-studio-borderHover hover:text-white">
+              Sports
+            </button>
+			<button type="button" data-filter="games" class="filter-btn rounded-xl border border-studio-border bg-studio-surface px-4 py-2 text-xs font-medium text-studio-textSecondary transition-all hover:border-studio-borderHover hover:text-white">
+              Games
+            </button>
+          </div>
+        </div>
 
+        <!-- Gallery Grid -->
+        <div id="galleryGrid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
 
-    <section id="Contact" class="text-white py-5">
+          <!-- Artwork Card 01 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#101018]">
+			
+			 <img
+			src="images/1.jpg"
+			alt="Astro Boy"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <!-- High-Craft Crisp Vector Illustration SVG -->
+			  
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#111119" />
+                <circle cx="540" cy="180" r="190" fill="url(#art1_sun)" />
+                <path d="M-40 460 C 160 280, 320 520, 520 340 C 660 210, 760 320, 840 280 L 840 620 L -40 620 Z" fill="url(#art1_wave1)" />
+                <path d="M-40 520 C 200 380, 420 560, 840 410 L 840 620 L -40 620 Z" fill="url(#art1_wave2)" opacity="0.9" />
+                <path d="M120 140 C 280 90, 420 260, 620 170" stroke="#FAFAFA" stroke-width="2" stroke-opacity="0.45" />
+                <defs>
+                  <linearGradient id="art1_sun" x1="350" y1="20" x2="680" y2="350" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF6B4A" />
+                    <stop offset="1" stop-color="#F59E0B" stop-opacity="0.2" />
+                  </linearGradient>
+                  <linearGradient id="art1_wave1" x1="0" y1="280" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#7C3AED" />
+                    <stop offset="1" stop-color="#1E1B4B" />
+                  </linearGradient>
+                  <linearGradient id="art1_wave2" x1="0" y1="400" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF6B4A" />
+                    <stop offset="1" stop-color="#EC4899" />
+                  </linearGradient>
+                </defs>
+              </svg>
+			  -->
 
-        <div class="container text-center">
+              <!-- Lightbox Trigger Button -->
+           <button
+      type="button"
+      data-index="0"
+      data-src="images/1.jpg"
+      data-title="01 — Solar Horizon"
+      aria-label="Inspect Artwork 01"
+      class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100"
+    >
+      <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+        Inspect Artwork
+      </span>
+      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+        </svg>
+      </span>
+    </button>
+  </div>
 
-            <!--<div class="hero-image-container text-center">-->
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">01 &mdash; Astro Boy</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoons &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
 
+          <!-- Artwork Card 02 -->
+          <article data-category="cartoons vibrant" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0D131A]">
+			
+						 <img
+			src="images/2.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0B1118" />
+                <polygon points="400,70 680,490 120,490" fill="url(#art2_tri1)" />
+                <polygon points="400,160 610,490 190,490" fill="url(#art2_tri2)" />
+                <circle cx="400" cy="310" r="95" fill="#0B1118" stroke="#38BDF8" stroke-width="3" />
+                <circle cx="400" cy="310" r="42" fill="#FF6B4A" />
+                <line x1="120" y1="490" x2="680" y2="70" stroke="white" stroke-opacity="0.2" stroke-width="1.5" />
+                <defs>
+                  <linearGradient id="art2_tri1" x1="400" y1="70" x2="400" y2="490" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="1" stop-color="#1D4ED8" stop-opacity="0.3" />
+                  </linearGradient>
+                  <linearGradient id="art2_tri2" x1="190" y1="160" x2="610" y2="490" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#A855F7" />
+                    <stop offset="1" stop-color="#0EA5E9" />
+                  </linearGradient>
+                </defs>
+              </svg>
 
+              <button type="button" data-index="1" aria-label="Inspect Vector Artwork 02" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
 
-<div class="row">
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">02 &mdash; Batman</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Catoons &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
 
-   <div class="col-md-6">
-    <h1 class="display-4 fw-bold">Contact Us</h1>
-    <h3 class="text-info">Get in Touch</h3>
+          <!-- Artwork Card 03 -->
+          <article data-category="personalities, movies" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#130F17]">
+			
+						 <img
+			src="images/3.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#130E18" />
+                <path d="M140 480 C 140 220, 360 120, 440 300 C 520 480, 660 360, 660 120" stroke="url(#art3_ribbon)" stroke-width="56" stroke-linecap="round" />
+                <path d="M140 480 C 140 220, 360 120, 440 300 C 520 480, 660 360, 660 120" stroke="#FAFAFA" stroke-width="2" stroke-dasharray="8 8" stroke-opacity="0.6" />
+                <circle cx="140" cy="480" r="14" fill="#FF6B4A" />
+                <circle cx="660" cy="120" r="14" fill="#38BDF8" />
+                <defs>
+                  <linearGradient id="art3_ribbon" x1="140" y1="480" x2="660" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FF6B4A" />
+                    <stop offset="0.5" stop-color="#EC4899" />
+                    <stop offset="1" stop-color="#8B5CF6" />
+                  </linearGradient>
+                </defs>
+              </svg>
 
-    <br>
+              <button type="button" data-index="2" aria-label="Inspect Vector Artwork 03" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
 
-    <div class="contact-info">
-        <p class="lead mt-3">
-            <strong>Phone</strong><br>
-            <a href="https://wa.me/00971501592590" target="_blank">+971 50 159 2590</a>
-        </p>
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">03 &mdash; Bruce Lee</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Movies</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
 
-        <p class="lead mt-3">
-            <strong>Email</strong><br>
-            <a href="mailto:ryan.garcia24@gmail.com" target="_blank">ryan.garcia24@gmail.com</a>
-        </p>
+          <!-- Artwork Card 04 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E1412]">
+			
+						 <img
+			src="images/4.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0C1311" />
+                <rect x="170" y="110" width="220" height="220" rx="110" fill="#10B981" fill-opacity="0.85" />
+                <rect x="330" y="190" width="260" height="260" rx="48" fill="url(#art4_sq)" />
+                <circle cx="490" cy="240" r="85" fill="#FBBF24" fill-opacity="0.9" />
+                <path d="M210 440 L580 160" stroke="#FAFAFA" stroke-width="2.5" stroke-opacity="0.5" />
+                <defs>
+                  <linearGradient id="art4_sq" x1="330" y1="190" x2="590" y2="450" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#06B6D4" />
+                    <stop offset="1" stop-color="#3B82F6" />
+                  </linearGradient>
+                </defs>
+              </svg>
 
-        <p class="lead mt-3">
-            <strong>Follow Me</strong><br>
-            <a href="https://www.facebook.com/purepathstudio/" target="_blank" class="me-2">
-                <img src="images/facebook-icon-logo-svgrepo-com.svg" width="50" height="50">
-            </a>
-            
-            <a href="https://linktr.ee/ryangarcia24" target="_blank">
-                <img src="images/linktree-seeklogo.svg" width="80" height="80">
-            </a>
-        </p>
-    </div>
-</div>
+              <button type="button" data-index="3" aria-label="Inspect Vector Artwork 04" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
 
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">04 &mdash; Daredevil</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoons &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
 
-     <img src="images/logo.png" 
-     class="img-fluid float-animation pulse-glow" 
-     style="border: none !important; border-radius: 10%; max-width: 500px;" 
-     alt="Contact Image" />
+          <!-- Artwork Card 05 -->
+          <article data-category="cartoons, games" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#151013]">
+			
+						 <img
+			src="images/5.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#151014" />
+                <path d="M400 90 C 560 90, 650 220, 610 360 C 570 500, 400 530, 260 470 C 120 410, 140 210, 260 140 C 320 105, 360 90, 400 90 Z" fill="url(#art5_blob)" />
+                <path d="M230 330 C 310 210, 480 210, 560 330" stroke="#FAFAFA" stroke-width="3" stroke-linecap="round" />
+                <path d="M270 380 C 340 290, 450 290, 520 380" stroke="#FAFAFA" stroke-width="2" stroke-opacity="0.65" stroke-linecap="round" />
+                <defs>
+                  <linearGradient id="art5_blob" x1="160" y1="90" x2="620" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#F43F5E" />
+                    <stop offset="0.5" stop-color="#FB923C" />
+                    <stop offset="1" stop-color="#A855F7" />
+                  </linearGradient>
+                </defs>
+              </svg>
 
+              <button type="button" data-index="4" aria-label="Inspect Vector Artwork 05" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
 
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">05 &mdash; Dhalsim</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoons &bull; Games</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
 
+          <!-- Artwork Card 06 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/6.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="5" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">06 &mdash; Doreamon</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoons &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		    <!-- Artwork Card 07 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/7.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="6" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">07 &mdash; Gundam</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoons &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 08 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/8.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="7" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">08 &mdash; He-Man</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoons &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		    <!-- Artwork Card 09 -->
+          <article data-category="personalities" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/9.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="8" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">09 &mdash; John Lennon</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Music</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		  <!-- Artwork Card 10 -->
+          <article data-category="personalities, movies" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/10.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="9" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">10 &mdash; Keanu Reeves</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalies &bull; Movies</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		    <!-- Artwork Card 11 -->
+          <article data-category="personalities, sports" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/11.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="10" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">11 &mdash; Manny Pacquiao</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Sports</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		    <!-- Artwork Card 12 -->
+          <article data-category="cartoons, games" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/12.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="11" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">12 &mdash; Mario</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoons &bull; Games</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		  <!-- Artwork Card 13 -->
+          <article data-category="cartoons, games" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/13.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="12" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">13 &mdash; Pikahu</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoon &bull; Games</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 14 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/14.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="13" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">14 &mdash; Punisher</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoon &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		     <!-- Artwork Card 15 -->
+          <article data-category="cartoons, games" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/15.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="14" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">15 &mdash; Ryu</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoon &bull; Games</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		     <!-- Artwork Card 16 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/16.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="15" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">16 &mdash; Skeletor</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Catoons &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 17 -->
+          <article data-category="cartoons, movies" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/17.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="16" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">17 &mdash; Slimer</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoons &bull; Movies</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 18 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/18.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="17" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">18 &mdash; Superman</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoons &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		     <!-- Artwork Card 19 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/19.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="18" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">19 &mdash; Thor</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoons &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 20 -->
+          <article data-category="cartoons, movies" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/20.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="19" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">20 &mdash; Ultraman</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoon &bull; Movies</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 21 -->
+          <article data-category="cartoons, games" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/21.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="20" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">21 &mdash; Yoshi</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Catoons &bull; Games</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		     <!-- Artwork Card 22 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/22.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="21" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">22 &mdash; Thanos</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoon &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 23 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/23.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="22" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">23 &mdash; Mazinger Z</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoon &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		     <!-- Artwork Card 24 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/24.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="23" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">24 &mdash; Wolverine</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoon &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 25 -->
+          <article data-category="personalities, sports" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/25.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="24" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">25 &mdash; Lebron James</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Sports</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		    <!-- Artwork Card 26 -->
+          <article data-category="personalities, movies" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/26.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="25" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">26 &mdash; Sylvester Stallone "Rambo"</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Movies</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		      <!-- Artwork Card 27 -->
+          <article data-category="cartoons" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/27.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="26" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">06 &mdash; Voltron</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoon &bull; Comics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 28 -->
+          <article data-category="personalities, movies" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/28.jpg"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="27" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">06 &mdash; Keanu Reeves "Neo"</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Movies</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">JPG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 29 -->
+          <article data-category="personalities" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/29.png"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="28" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">06 &mdash; Che Guevara</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Politics</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">PNG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 30 -->
+          <article data-category="personalitiesm, music" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/30.png"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="29" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">06 &mdash; Madonna</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Music</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">PNG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 31 -->
+          <article data-category="personalities" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/31.png"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="30" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">06 &mdash; Albert Einsteint</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Science</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">PNG</span>
+            </div>
+          </article>
+		  
+		    <!-- Artwork Card 32 -->
+          <article data-category="personalities, music" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/32.png"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="31" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">06 &mdash; Elvis Presley</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Music</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">PNG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 33 -->
+          <article data-category="personalities, music" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/33.png"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="32" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">06 &mdash; Michael Jackson</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Music</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">PNG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 34 -->
+          <article data-category="personalities, music" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/34.png"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="33" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">06 &mdash; Freddie Mercury</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Music</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">PNG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 35 -->
+          <article data-category="personalities, music" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/35.png"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="34" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">06 &mdash; Kurt Cobain</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Music</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">PNG</span>
+            </div>
+          </article>
+		  
+		     <!-- Artwork Card 36 -->
+          <article data-category="personalities, movies" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/36.png"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="35" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">06 &mdash; Jackie Chan</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Personalities &bull; Movies</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">PNG</span>
+            </div>
+          </article>
+		  
+		   <!-- Artwork Card 37 -->
+          <article data-category="cartoons, movies" class="artwork-card group relative flex flex-col overflow-hidden rounded-2xl border border-studio-border bg-studio-surface transition-all duration-300 hover:-translate-y-1 hover:border-studio-borderHover hover:shadow-card">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0E0E14]">
+			
+							 <img
+			src="images/37.png"
+			alt="Geometric prism artwork with overlapping triangles and glowing coral circle"
+			loading="lazy"
+			decoding="async"
+			class="artwork-visual h-full w-full object-cover"
+			/>
+			
+              <svg class="artwork-visual h-full w-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="800" height="600" fill="#0E0E14" />
+                <g stroke="url(#art6_rings)" stroke-width="2.5">
+                  <circle cx="400" cy="300" r="210" />
+                  <circle cx="400" cy="300" r="165" />
+                  <circle cx="400" cy="300" r="120" />
+                  <circle cx="400" cy="300" r="75" />
+                </g>
+                <path d="M400 60 L400 540 M160 300 L640 300" stroke="white" stroke-opacity="0.15" stroke-width="1.5" />
+                <circle cx="400" cy="300" r="26" fill="#FF6B4A" />
+                <defs>
+                  <linearGradient id="art6_rings" x1="190" y1="90" x2="610" y2="510" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#38BDF8" />
+                    <stop offset="0.5" stop-color="#818CF8" />
+                    <stop offset="1" stop-color="#FF6B4A" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <button type="button" data-index="36" aria-label="Inspect Vector Artwork 06" class="inspect-btn absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/75 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100">
+                <span class="rounded-lg border border-white/15 bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                  Inspect Vector
+                </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-studio-bg shadow-md">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-studio-border px-5 py-4">
+              <div>
+                <h3 class="text-sm font-semibold text-white">06 &mdash; Terminator</h3>
+                <p class="mt-0.5 text-xs text-studio-textMuted">Cartoons &bull; Movies</p>
+              </div>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-studio-textSecondary">PNG</span>
+            </div>
+          </article>
+
+		  
+
+        </div>
+      </div>
     </section>
+  </main>
 
-    <br><br>
+  <!-- Footer Section (Preserving exact RKG Web Studio Contact Details & Links) -->
+  <footer id="contact" class="border-t border-studio-border bg-studio-surface/70 backdrop-blur-lg">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 border-b border-studio-border pb-12 md:grid-cols-12 md:items-start">
+        <!-- Studio Identity -->
+        <div class="md:col-span-5">
+          <a href="#top" class="inline-flex items-center gap-3">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-studio-elevated text-studio-accent">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              </svg>
+            </span>
+            <span class="text-base font-bold tracking-wider text-white">PURE PATH STUDIO</span>
+          </a>
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-studio-textSecondary">
+            At Pure Path Studio, we believe that digital art should be as expressive as it is exact.
+          </p>
+          <div class="mt-6">
+            <a href="https://rkg24.github.io/rkgwebstudio/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-studio-accent uppercase transition-colors hover:text-white">
+              <span>RKG Web Studio</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
 
-    <button id="scrollTopBtn" title="Back Up">↑</button>
+        <!-- Direct Contact Info (Exact existing details) -->
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:col-span-7">
+          <div class="rounded-2xl border border-studio-border bg-studio-bg/60 p-5">
+            <span class="text-xs font-semibold tracking-wider text-studio-textMuted uppercase">Email :</span>
+            <div class="mt-2 flex items-center justify-between gap-2">
+              <a href="mailto:ryan.garcia24@gmail.com" class="truncate text-sm font-medium text-white transition-colors hover:text-studio-accent">
+                ryan.garcia24@gmail.com
+              </a>
+              <button type="button" id="copyEmailBtn" title="Copy Email" class="rounded-lg border border-white/10 bg-white/5 p-2 text-studio-textSecondary transition-colors hover:border-white/25 hover:text-white">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
 
-    <!-- Footer -->
+          <div class="rounded-2xl border border-studio-border bg-studio-bg/60 p-5">
+            <span class="text-xs font-semibold tracking-wider text-studio-textMuted uppercase">Call Today :</span>
+            <div class="mt-2">
+              <a href="tel:+971501592590" class="text-sm font-medium text-white transition-colors hover:text-studio-accent">
+                +971 (50) 159-2590
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
 
-<nav class="navbar navbar-expand-sm navbar-dark artistic-nav">
-     <div class="container-fluid justify-content-center">
-         <span class="navbar-text text-center">
-             &copy; 2026 Pure Path Studio. All rights reserved.
-         </span>
-     </div>
-</nav>
+      <!-- Bottom Copyright & Back-to-Top Bar -->
+      <div class="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <p class="text-xs text-studio-textMuted">
+          &copy; Copyright 2026. All Rights Reserved by RKG &bull; Created by RKG
+        </p>
 
+        <div class="flex items-center gap-3">
+          <a href="https://rkg24.github.io/rkgwebstudio/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-studio-border bg-studio-bg px-3.5 py-2 text-xs font-medium text-studio-textSecondary transition-colors hover:border-studio-borderHover hover:text-white">
+            RKG Web Studio
+          </a>
+          <a href="#top" aria-label="Scroll to top" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-studio-border bg-studio-bg text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:border-studio-accent hover:bg-studio-accent">
+            &#9650;
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
+  <!-- Interactive Lightbox Modal for Inspecting Vector Artworks -->
+  <div id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-xl sm:p-6">
+    <div class="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-studio-surface shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-studio-border px-6 py-4">
+        <div>
+          <h3 id="lightboxTitle" class="text-base font-bold text-white sm:text-lg">Artwork Title</h3>
+          <p id="lightboxMeta" class="text-xs text-studio-textSecondary">Vector Details</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="prevArtBtn" aria-label="Previous Artwork" class="rounded-xl border border-studio-border bg-studio-elevated p-2.5 text-studio-textSecondary transition-colors hover:border-white/25 hover:text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" id="nextArtBtn" aria-label="Next Artwork" class="rounded-xl border border-studio-border bg-studio-elevated p-2.5 text-studio-textSecondary transition-colors hover:border-white/25 hover:text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" id="closeLightboxBtn" aria-label="Close Modal" class="ml-2 rounded-xl border border-studio-border bg-studio-elevated p-2.5 text-studio-textSecondary transition-colors hover:border-studio-accent hover:bg-studio-accent hover:text-white">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
 
+      <!-- High-Resolution Vector Canvas Container -->
+      <div id="lightboxCanvas" class="flex aspect-[4/3] max-h-[72vh] w-full items-center justify-center bg-[#08080B] p-4 sm:p-8">
+        <!-- Injected SVG artwork -->
+      </div>
+    </div>
+  </div>
 
+  <!-- Non-Intrusive Toast Notification (Replaces alert()) -->
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 opacity-0 transition-all duration-300">
+    <div class="flex items-center gap-2.5 rounded-xl border border-white/15 bg-studio-elevated/95 px-4 py-3 text-xs font-medium text-white shadow-xl backdrop-blur-md">
+      <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Copied to clipboard</span>
+    </div>
+  </div>
 
+  <!-- Interactive Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
 
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          menuIconOpen.classList.toggle('hidden');
+          menuIconClose.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
 
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuIconOpen.classList.remove('hidden');
+            menuIconClose.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
 
+      // 2. Gallery Category Filtering
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const artworkCards = document.querySelectorAll('.artwork-card');
 
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedFilter = btn.getAttribute('data-filter');
 
+          // Update active pill styling
+          filterButtons.forEach((b) => {
+            b.classList.remove('active', 'border-white/20', 'bg-white/10', 'text-white', 'font-semibold');
+            b.classList.add('border-studio-border', 'bg-studio-surface', 'text-studio-textSecondary', 'font-medium');
+          });
+          btn.classList.add('active', 'border-white/20', 'bg-white/10', 'text-white', 'font-semibold');
+          btn.classList.remove('border-studio-border', 'bg-studio-surface', 'text-studio-textSecondary', 'font-medium');
 
+          // Filter cards smoothly
+          artworkCards.forEach((card) => {
+            const categories = card.getAttribute('data-category') || '';
+            if (selectedFilter === 'all' || categories.includes(selectedFilter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
 
+      // 3. Vector Lightbox Inspector
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxMeta = document.getElementById('lightboxMeta');
+      const lightboxCanvas = document.getElementById('lightboxCanvas');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+      const prevArtBtn = document.getElementById('prevArtBtn');
+      const nextArtBtn = document.getElementById('nextArtBtn');
+      const inspectButtons = document.querySelectorAll('.inspect-btn');
 
+      let currentIndex = 0;
+      const cardsArray = Array.from(artworkCards);
 
+      function openLightbox(index) {
+  currentIndex = (index + cardsArray.length) % cardsArray.length;
+  const targetCard = cardsArray[currentIndex];
+  const triggerBtn = targetCard.querySelector('.inspect-btn');
+  const title = triggerBtn?.getAttribute('data-title') || targetCard.querySelector('h3')?.textContent || '';
+  const meta = targetCard.querySelector('p')?.textContent || '';
+  const imgElement = targetCard.querySelector('img.artwork-visual');
+  const svgElement = targetCard.querySelector('svg.artwork-visual');
+  const imgSrc = imgElement?.getAttribute('src') || triggerBtn?.getAttribute('data-src');
 
+  lightboxTitle.textContent = title;
+  lightboxMeta.textContent = meta;
+  lightboxCanvas.innerHTML = '';
 
-            <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
-
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
-
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
-                });
-            
-
-// Open Modal
-const modal = document.getElementById("imageModal");
-const fullImg = document.getElementById("fullImage");
-const images = Array.from(document.querySelectorAll(".bento-grid img"));
-let currentIndex = 0;
-
-// Open Modal
-images.forEach((img, index) => {
-  img.addEventListener("click", () => {
-    modal.style.display = "flex";
-    fullImg.src = img.src;
-    currentIndex = index;
-  });
-});
-
-// Navigation Logic
-const showImage = (index) => {
-  if (index >= images.length) currentIndex = 0;
-  else if (index < 0) currentIndex = images.length - 1;
-  else currentIndex = index;
-  fullImg.src = images[currentIndex].src;
-};
-
-document.querySelector(".next").onclick = () => showImage(currentIndex + 1);
-document.querySelector(".prev").onclick = () => showImage(currentIndex - 1);
-
-// Close Modal
-document.querySelector(".close").onclick = () => modal.style.display = "none";
-window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; };
-
-// Keyboard Support (Arrows and Esc)
-document.addEventListener("keydown", (e) => {
-  if (modal.style.display === "flex") {
-    if (e.key === "ArrowRight") showImage(currentIndex + 1);
-    if (e.key === "ArrowLeft") showImage(currentIndex - 1);
-    if (e.key === "Escape") modal.style.display = "none";
+  if (imgSrc) {
+    const clonedImg = document.createElement('img');
+    clonedImg.src = imgSrc;
+    clonedImg.alt = imgElement?.alt || title;
+    clonedImg.className = 'max-h-full max-w-full rounded-2xl object-contain shadow-2xl';
+    lightboxCanvas.appendChild(clonedImg);
+  } else if (svgElement) {
+    const clonedSvg = svgElement.cloneNode(true);
+    clonedSvg.classList.remove('artwork-visual');
+    clonedSvg.classList.add('max-h-full', 'max-w-full', 'rounded-2xl', 'shadow-2xl');
+    lightboxCanvas.appendChild(clonedSvg);
   }
-});
 
-// Ensure this line in your "Open Modal" section looks like this:
-modal.style.display = "flex";
+  lightboxModal.classList.remove('hidden');
+  lightboxModal.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
 
-// Force hide on load
-document.getElementById("imageModal").style.display = "none";
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
 
-    </script>
+      inspectButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-index') || '0', 10);
+          openLightbox(idx);
+        });
+      });
 
+      closeLightboxBtn?.addEventListener('click', closeLightbox);
+      prevArtBtn?.addEventListener('click', () => openLightbox(currentIndex - 1));
+      nextArtBtn?.addEventListener('click', () => openLightbox(currentIndex + 1));
 
+      lightboxModal?.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) {
+          closeLightbox();
+        }
+      });
 
+      document.addEventListener('keydown', (e) => {
+        if (lightboxModal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
+      });
+
+      // 4. Copy Email with Toast Notification
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimeout;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      copyEmailBtn?.addEventListener('click', () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = 'ryan.garcia24@gmail.com';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('Copied ryan.garcia24@gmail.com');
+      });
+    });
+  </script>
 </body>
 </html>
-
-
-
-
-
-
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
-
-
-
-
